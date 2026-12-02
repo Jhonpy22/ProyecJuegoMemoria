@@ -1,0 +1,39 @@
+# Git
+.git/
+.github/
+.gitignore
+
+# IDE
+.vs/
+.vscode/
+**/*.user
+**/*.suo
+
+# Build artifacts
+**/bin/
+**/obj/
+**/artifacts/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+
+# Logs and test results
+**/*.log
+**/logs/
+**/TestResults/
+**/coverage/
+
+# Database files and backups
+backups/
+mysql-data/
+**/*.bak
+
+# Frontend dependencies
+**/node_modules/
