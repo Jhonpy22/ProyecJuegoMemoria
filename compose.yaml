@@ -1,28 +1,41 @@
+
 name: memory-game
 
 services:
   db:
     image: mysql:8.4
     restart: unless-stopped
-
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:?Required}
       MYSQL_USER: ${MYSQL_USER:?Required}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Required}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Required}
-
     ports:
       - "127.0.0.1:${MYSQL_PORT:?Required}:3306"
-
     volumes:
       - mysql_data:/var/lib/mysql
-
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  api:
+    image: memory-game-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__DefaultConnection: 'Server=db;Port=3306;Database=${MYSQL_DATABASE:?Required};User ID=${MYSQL_USER:?Required};Password="${MYSQL_PASSWORD:?Required}";'
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   mysql_data:
