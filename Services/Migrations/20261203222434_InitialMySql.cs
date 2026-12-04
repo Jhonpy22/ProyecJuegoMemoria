@@ -1,42 +1,47 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using MySql.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
 namespace Services.Migrations
 {
     /// <inheritdoc />
-    public partial class BdParadigma : Migration
+    public partial class InitialMySql : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.AlterDatabase()
+                .Annotation("MySQL:Charset", "utf8mb4");
+
             migrationBuilder.CreateTable(
                 name: "Jugadores",
                 columns: table => new
                 {
                     JugadorId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Nombre = table.Column<string>(type: "nvarchar(60)", maxLength: 60, nullable: false),
-                    CreadoUtc = table.Column<DateTime>(type: "datetime2", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Nombre = table.Column<string>(type: "varchar(60)", maxLength: 60, nullable: false),
+                    CreadoUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Jugadores", x => x.JugadorId);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Movimientos",
                 columns: table => new
                 {
                     MovimientoId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     PartidaId = table.Column<int>(type: "int", nullable: false),
                     JugadorId = table.Column<int>(type: "int", nullable: false),
                     IndicePrimero = table.Column<int>(type: "int", nullable: false),
                     IndiceSegundo = table.Column<int>(type: "int", nullable: false),
-                    FuePareja = table.Column<bool>(type: "bit", nullable: false),
-                    CreadoUtc = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    FuePareja = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    CreadoUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -47,7 +52,8 @@ namespace Services.Migrations
                         principalTable: "Jugadores",
                         principalColumn: "JugadorId",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "PartidaJugadores",
@@ -67,14 +73,15 @@ namespace Services.Migrations
                         principalTable: "Jugadores",
                         principalColumn: "JugadorId",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Partidas",
                 columns: table => new
                 {
                     PartidaId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     SalaId = table.Column<int>(type: "int", nullable: false),
                     GanadorId = table.Column<int>(type: "int", nullable: true),
                     PuntajeGanador = table.Column<int>(type: "int", nullable: true),
@@ -86,9 +93,9 @@ namespace Services.Migrations
                     NumeroTurno = table.Column<int>(type: "int", nullable: false),
                     IndicePrimerVolteo = table.Column<int>(type: "int", nullable: true),
                     DuracionSegundos = table.Column<int>(type: "int", nullable: false),
-                    IniciadaUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    IniciadaUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     PuntosPorPareja = table.Column<int>(type: "int", nullable: false),
-                    FinalizadaUtc = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    FinalizadaUtc = table.Column<DateTime>(type: "datetime(6)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -103,15 +110,16 @@ namespace Services.Migrations
                         column: x => x.JugadorActualId,
                         principalTable: "Jugadores",
                         principalColumn: "JugadorId");
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Salas",
                 columns: table => new
                 {
                     SalaId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    CodigoIngreso = table.Column<string>(type: "nvarchar(12)", maxLength: 12, nullable: false),
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    CodigoIngreso = table.Column<string>(type: "varchar(12)", maxLength: 12, nullable: false),
                     AnfitrionId = table.Column<int>(type: "int", nullable: false),
                     Estado = table.Column<int>(type: "int", nullable: false),
                     MaxJugadores = table.Column<int>(type: "int", nullable: false),
@@ -131,18 +139,19 @@ namespace Services.Migrations
                         principalTable: "Partidas",
                         principalColumn: "PartidaId",
                         onDelete: ReferentialAction.SetNull);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Tablero",
                 columns: table => new
                 {
                     CartaTableroId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     PartidaId = table.Column<int>(type: "int", nullable: false),
                     Indice = table.Column<int>(type: "int", nullable: false),
                     ClavePareja = table.Column<int>(type: "int", nullable: false),
-                    EstaEmparejada = table.Column<bool>(type: "bit", nullable: false)
+                    EstaEmparejada = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -153,7 +162,8 @@ namespace Services.Migrations
                         principalTable: "Partidas",
                         principalColumn: "PartidaId",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "SalaJugadores",
@@ -178,7 +188,8 @@ namespace Services.Migrations
                         principalTable: "Salas",
                         principalColumn: "SalaId",
                         onDelete: ReferentialAction.Cascade);
-                });
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Movimientos_JugadorId",

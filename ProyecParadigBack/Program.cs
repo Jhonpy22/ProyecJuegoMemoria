@@ -23,8 +23,17 @@ Log.Logger = new LoggerConfiguration()
 builder.Host.UseSerilog();
 
 
+var connectionString = builder.Configuration
+    .GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "The database connection string is not configured.");
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("defaultConnection")));
+    options.UseMySQL(connectionString));
 
 builder.Services.AddScoped<ISvSalas, SvSalas>();
 builder.Services.AddScoped<ISvPartidas, SvPartidas>();
