@@ -2,7 +2,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -16,10 +15,8 @@ namespace Services.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.8")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
-
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("Domain.Entities.CartaTablero", b =>
                 {
@@ -27,13 +24,11 @@ namespace Services.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartaTableroId"));
-
                     b.Property<int>("ClavePareja")
                         .HasColumnType("int");
 
                     b.Property<bool>("EstaEmparejada")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<int>("Indice")
                         .HasColumnType("int");
@@ -55,15 +50,13 @@ namespace Services.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("JugadorId"));
-
                     b.Property<DateTime>("CreadoUtc")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(60)
-                        .HasColumnType("nvarchar(60)");
+                        .HasColumnType("varchar(60)");
 
                     b.HasKey("JugadorId");
 
@@ -76,13 +69,11 @@ namespace Services.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovimientoId"));
-
                     b.Property<DateTime>("CreadoUtc")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<bool>("FuePareja")
-                        .HasColumnType("bit");
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<int>("IndicePrimero")
                         .HasColumnType("int");
@@ -111,8 +102,6 @@ namespace Services.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PartidaId"));
-
                     b.Property<int>("Columnas")
                         .HasColumnType("int");
 
@@ -129,7 +118,7 @@ namespace Services.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("FinalizadaUtc")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int?>("GanadorId")
                         .HasColumnType("int");
@@ -138,7 +127,7 @@ namespace Services.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("IniciadaUtc")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int?>("JugadorActualId")
                         .HasColumnType("int");
@@ -193,15 +182,13 @@ namespace Services.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SalaId"));
-
                     b.Property<int>("AnfitrionId")
                         .HasColumnType("int");
 
                     b.Property<string>("CodigoIngreso")
                         .IsRequired()
                         .HasMaxLength(12)
-                        .HasColumnType("nvarchar(12)");
+                        .HasColumnType("varchar(12)");
 
                     b.Property<int>("Estado")
                         .HasColumnType("int");
